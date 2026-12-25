@@ -189,6 +189,7 @@
         };
 
         var currentLevel = 'easy';
+        var activeQuestions = [];
         var currentIndex = 0;
         var score = 0;
         var canAnswer = true;
@@ -226,7 +227,7 @@
             osc.stop(startTime + duration);
         }
 
-                function playSound(effect) {
+        function playSound(effect) {
             if (!isSoundOn) return;
             initAudio();
             var now = audioCtx.currentTime;
@@ -260,9 +261,21 @@
         }
 
 
+        function acakDanAmbilSoal(bankSoal, jumlah) {
+            var salinan = bankSoal.slice();
+            for (var i = salinan.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = salinan[i];
+                salinan[i] = salinan[j];
+                salinan[j] = temp;
+            }
+            return salinan.slice(0, jumlah);
+        }
+
         function startQuiz(level) {
             initAudio();
             currentLevel = level;
+            activeQuestions = acakDanAmbilSoal(quizData[level], 10);
             currentIndex = 0;
             score = 0;
             var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
@@ -275,9 +288,8 @@
 
         function loadQuestion() {
             canAnswer = true;
-            var questions = quizData[currentLevel];
-            var currentQ = questions[currentIndex];
-            document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + questions.length;
+            var currentQ = activeQuestions[currentIndex];
+            document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + activeQuestions.length;
             document.getElementById('question-text').innerText = currentQ.q;
             var optionsList = document.getElementById('options-list');
             optionsList.innerHTML = '';
@@ -296,12 +308,11 @@
         function checkAnswer(selectedIndex, btnElement) {
             if (!canAnswer) return;
             canAnswer = false;
-            var questions = quizData[currentLevel];
-            var correctIndex = questions[currentIndex].answer;
+            var correctIndex = activeQuestions[currentIndex].answer;
             var allBtns = document.querySelectorAll('.option-btn');
             if (selectedIndex === correctIndex) {
                 btnElement.classList.add('correct');
-                score += 20;
+                score += 10;
                 playSound('correct');
             } else {
                 btnElement.classList.add('wrong');
@@ -310,7 +321,7 @@
             }
             setTimeout(function() {
                 currentIndex++;
-                if (currentIndex < questions.length) {
+                if (currentIndex < activeQuestions.length) {
                     loadQuestion();
                 } else {
                     showResult();
