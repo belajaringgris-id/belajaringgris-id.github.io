@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Belajar Bahasa Inggris interaktif lewat kuis kosakata dan tata bahasa mulai dari Level Mudah hingga Sulit.">
+    <title>BelajarInggris.id - Kuis & Materi Bahasa Inggris Interaktif</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --easy: #10b981;
+            --medium: #f59e0b;
+            --hard: #ef4444;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; line-height: 1.6; }
+
+        /* Navigasi Atas */
+        header { background: var(--card); border-bottom: 1px solid #e2e8f0; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+        .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
+        nav a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.95rem; margin-left: 1.2rem; transition: color 0.2s; }
+        nav a:hover { color: var(--primary); }
+
+        /* Kontainer Utama */
+        main { flex: 1; max-width: 800px; width: 92%; margin: 2rem auto; }
+
+        /* Halaman Beranda - Pilihan Level */
+        .hero { text-align: center; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #0f172a; }
+        .hero p { color: var(--muted); font-size: 1.05rem; }
+
+        .level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+        .level-card { background: var(--card); border: 2px solid #e2e8f0; border-radius: 14px; padding: 1.5rem; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+        .level-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); }
+        
+        .level-card.easy:hover { border-color: var(--easy); }
+        .level-card.medium:hover { border-color: var(--medium); }
+        .level-card.hard:hover { border-color: var(--hard); }
+
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 99px; font-size: 0.8rem; font-weight: 700; color: white; margin-bottom: 0.8rem; }
+        .bg-easy { background: var(--easy); }
+        .bg-medium { background: var(--medium); }
+        .bg-hard { background: var(--hard); }
+
+        .level-card h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+        .level-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.2rem; }
+        .btn-play { display: inline-block; width: 100%; padding: 0.65rem; border-radius: 8px; border: none; font-weight: 700; color: white; cursor: pointer; }
+
+        /* Area Kuis (Tersembunyi Awalnya) */
+        #quiz-box, #result-box { display: none; background: var(--card); padding: 2rem; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: var(--muted); }
+        .question-text { font-size: 1.35rem; font-weight: 700; margin-bottom: 1.5rem; color: #0f172a; }
+        .options-list { display: grid; gap: 0.8rem; }
+        .option-btn { padding: 1rem; text-align: left; background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+        .option-btn:hover { background: #eff6ff; border-color: var(--primary); }
+        .option-btn.correct { background: #dcfce7; border-color: var(--easy); color: #166534; }
+        .option-btn.wrong { background: #fee2e2; border-color: var(--hard); color: #991b1b; }
+
+        .btn-back { background: transparent; border: 1px solid #cbd5e1; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--muted); }
+        .btn-back:hover { background: #f1f5f9; color: var(--text); }
+
+        /* Cuplikan Artikel SEO di Bawah (Bantu AdSense & Google Index) */
+        .seo-preview { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
+        .seo-preview h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+        .article-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .article-item { background: var(--card); padding: 1.2rem; border-radius: 10px; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; transition: border-color 0.2s; }
+        .article-item:hover { border-color: var(--primary); }
+        .article-item h4 { color: var(--primary); margin-bottom: 0.4rem; font-size: 1rem; }
+        .article-item p { font-size: 0.85rem; color: var(--muted); }
+
+        /* Footer AdSense Compliance */
+        footer { background: var(--card); border-top: 1px solid #e2e8f0; padding: 1.5rem 5%; text-align: center; margin-top: 3rem; font-size: 0.88rem; color: var(--muted); }
+        .footer-links { margin-bottom: 0.6rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; }
+        .footer-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+        .footer-links a:hover { color: var(--primary); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi Atas -->
+    <header>
+        <a href="index.html" class="logo">BelajarInggris.id</a>
+        <nav>
+            <a href="index.html">Main Kuis</a>
+            <a href="materi.html">Materi & Kosakata</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Tampilan Awal: Pilihan Level -->
+        <section id="home-screen">
+            <div class="hero">
+                <h1>Asah Bahasa Inggrismu Sekarang!</h1>
+                <p>Pilih level di bawah ini dan langsung mulai tantangan kosakata & grammar tanpa perlu daftar.</p>
+            </div>
+
+            <div class="level-grid">
+                <!-- Level 1 -->
+                <div class="level-card easy" onclick="startQuiz('easy')">
+                    <span class="badge bg-easy">LEVEL 1</span>
+                    <h2>Mudah (Beginner)</h2>
+                    <p>Kosakata sehari-hari, benda sekitar, dan kalimat dasar.</p>
+                    <button class="btn-play bg-easy">Mulai Level 1</button>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="level-card medium" onclick="startQuiz('medium')">
+                    <span class="badge bg-medium">LEVEL 2</span>
+                    <h2>Sedang (Intermediate)</h2>
+                    <p>Tenses dasar, phrasal verbs umum, dan percakapan kerja.</p>
+                    <button class="btn-play bg-medium">Mulai Level 2</button>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="level-card hard" onclick="startQuiz('hard')">
+                    <span class="badge bg-hard">LEVEL 3</span>
+                    <h2>Sulit (Advanced)</h2>
+                    <p>Idiom populer, grammar kompleks, dan kosakata akademis.</p>
+                    <button class="btn-play bg-hard">Mulai Level 3</button>
+                </div>
+            </div>
+
+            <!-- Bagian Artikel Pendukung SEO & AdSense -->
+            <div class="seo-preview">
+                <h3>Bacaan & Materi Terbaru</h3>
+                <div class="article-grid">
+                    <a href="materi.html#tenses" class="article-item">
+                        <h4>Panduan Lengkap 16 Tenses Bahasa Inggris</h4>
+                        <p>Pahami rumus dan contoh kalimat tenses dengan cara paling sederhana untuk pemula.</p>
+                    </a>
+                    <a href="materi.html#kosakata" class="article-item">
+                        <h4>500 Kosakata Bahasa Inggris Sehari-hari</h4>
+                        <p>Daftar kata kerja dan kata benda yang paling sering dipakai dalam percakapan.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Tampilan Permainan Kuis -->
+        <section id="quiz-box">
+            <div class="quiz-header">
+                <button class="btn-back" onclick="goHome()">← Ganti Level</button>
+                <span id="level-label">Level 1: Mudah</span>
+                <span id="progress-text">Soal 1/5</span>
+            </div>
+            <div class="question-text" id="question-text">Memuat soal...</div>
+            <div class="options-list" id="options-list"></div>
+        </section>
+
+        <!-- 3. Tampilan Hasil Skor -->
+        <section id="result-box" style="text-align: center;">
+            <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Kuis Selesai! 🎉</h2>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">Skor akhir kamu pada level ini:</p>
+            <div id="final-score" style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: 1.5rem;">100</div>
+            <button class="btn-play" style="background: var(--primary); max-width: 220px;" onclick="goHome()">Pilih Level Lain</button>
+        </section>
+    </main>
+
+    <!-- Footer Navigasi Syarat Mutlak AdSense -->
+    <footer>
+        <div class="footer-links">
+            <a href="materi.html">Materi & Kosakata</a>
+            <a href="tentang.html">Tentang Kami</a>
+            <a href="kontak.html">Kontak</a>
+            <a href="privasi.html">Kebijakan Privasi</a>
+        </div>
+        <p>&copy; 2026 BelajarInggris.id — Belajar Bahasa Inggris Gratis & Interaktif.</p>
+    </footer>
+
+    <!-- Logika Kuis Sederhana (Bisa ditambah soalnya kapan saja) -->
+    <script>
+        const quizData = {
+            easy: [
