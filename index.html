@@ -177,29 +177,15 @@
     </footer>
 
     <!-- Logika Kuis Sederhana (Bisa ditambah soalnya kapan saja) -->
+        <script src="easy.js"></script>
+        <script src="medium.js"></script>
+        <script src="hard.js"></script>
+
         <script>
         var quizData = {
-            easy: [
-                { q: "Apa bahasa Inggrisnya 'Buku'?", options: ["Pen", "Book", "Bag", "Table"], answer: 1 },
-                { q: "Apa arti kata 'Water' dalam bahasa Indonesia?", options: ["Api", "Udara", "Air", "Tanah"], answer: 2 },
-                { q: "Warna 'Red' dalam bahasa Indonesia adalah...", options: ["Biru", "Kuning", "Hijau", "Merah"], answer: 3 },
-                { q: "Bahasa Inggris dari 'Ibu' adalah...", options: ["Father", "Mother", "Sister", "Brother"], answer: 1 },
-                { q: "Apa arti kata 'Good Morning'?", options: ["Selamat malam", "Selamat siang", "Selamat pagi", "Selamat tidur"], answer: 2 }
-            ],
-            medium: [
-                { q: "She ___ a doctor.", options: ["am", "is", "are", "were"], answer: 1 },
-                { q: "Bahasa Inggris dari 'Saya suka kopi' adalah...", options: ["I like coffee", "I likes coffee", "I liking coffee", "I am coffee"], answer: 0 },
-                { q: "We ___ students.", options: ["am", "is", "are", "was"], answer: 2 },
-                { q: "Apa arti kalimat 'Where are you going?'", options: ["Dari mana asalmu?", "Mau pergi ke mana?", "Sedang apa kamu?", "Kapan kamu pulang?"], answer: 1 },
-                { q: "Hari setelah hari Senin (Monday) adalah...", options: ["Sunday", "Tuesday", "Friday", "Wednesday"], answer: 1 }
-            ],
-            hard: [
-                { q: "They ___ playing football when it rained.", options: ["was", "were", "are", "have"], answer: 1 },
-                { q: "Apa arti phrasal verb 'Give up'?", options: ["Memberi hadiah", "Bangun tidur", "Menyerah", "Melanjutkan"], answer: 2 },
-                { q: "I have lived in Jakarta ___ 2020.", options: ["for", "since", "from", "during"], answer: 1 },
-                { q: "Sinonim dari kata 'Essential' adalah...", options: ["Optional", "Crucial", "Simple", "Minor"], answer: 1 },
-                { q: "If it rains tomorrow, we ___ at home.", options: ["stay", "stayed", "will stay", "would stay"], answer: 2 }
-            ]
+            easy: soalEasy,
+            medium: soalMedium,
+            hard: soalHard
         };
 
         var currentLevel = 'easy';
