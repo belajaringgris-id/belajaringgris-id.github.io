@@ -87,14 +87,13 @@
     </footer>
 
     <script>
-        function kirimEmail(e) {
-            e.preventDefault();
+        function salinEmail() {
             var emailTujuan = "henahong66@gmail.com";
-            var nama = encodeURIComponent(document.getElementById('nama').value);
-            var subjek = encodeURIComponent(document.getElementById('subjek').value + " - dari " + document.getElementById('nama').value);
-            var pesan = encodeURIComponent(document.getElementById('pesan').value);
-            window.location.href = "mailto:" + emailTujuan + "?subject=" + subjek + "&body=" + pesan;
+            navigator.clipboard.writeText(emailTujuan).then(function() {
+                document.getElementById('notif-salin').style.display = 'block';
+            });
         }
     </script>
+
 </body>
 </html>
