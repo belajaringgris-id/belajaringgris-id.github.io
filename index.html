@@ -305,7 +305,7 @@
             }
         }
 
-        function checkAnswer(selectedIndex, btnElement) {
+                function checkAnswer(selectedIndex, btnElement) {
             if (!canAnswer) return;
             canAnswer = false;
             var correctIndex = activeQuestions[currentIndex].answer;
@@ -328,6 +328,7 @@
                 }
             }, 900);
         }
+
 
         function showResult() {
             document.getElementById('quiz-box').style.display = 'none';
