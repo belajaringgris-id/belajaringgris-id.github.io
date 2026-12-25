@@ -66,19 +66,12 @@
             </div>
 
             <form onsubmit="kirimEmail(event)">
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+                <div style="margin-top: 1.5rem;">
+                    <button type="button" class="btn-submit" onclick="salinEmail()">📋 Salin Alamat Email</button>
+                    <p id="notif-salin" style="display: none; color: #166534; background: #dcfce7; padding: 0.7rem 1rem; border-radius: 8px; margin-top: 1rem; font-weight: 600;">
+                        ✅ Alamat email berhasil disalin! Silakan tempel (paste) di aplikasi Gmail atau email Anda.
+                    </p>
                 </div>
-                <div class="form-group">
-                    <label for="subjek">Subjek Pesan</label>
-                    <input type="text" id="subjek" placeholder="Contoh: Saran Materi / Laporan Soal" required>
-                </div>
-                <div class="form-group">
-                    <label for="pesan">Isi Pesan</label>
-                    <textarea id="pesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
-                </div>
-                <button type="submit" class="btn-submit">Kirim Pesan via Email</button>
             </form>
         </div>
     </main>
