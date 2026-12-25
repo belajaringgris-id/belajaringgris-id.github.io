@@ -174,8 +174,8 @@
     </footer>
 
     <!-- Logika Kuis Sederhana (Bisa ditambah soalnya kapan saja) -->
-      <script>
-        const quizData = {
+        <script>
+        var quizData = {
             easy: [
                 { q: "Apa arti kata 'Apple' dalam bahasa Indonesia?", options: ["Jeruk", "Apel", "Pisang", "Mangga"], answer: 1 },
                 { q: "She ___ a student.", options: ["am", "are", "is", "were"], answer: 2 },
@@ -199,16 +199,16 @@
             ]
         };
 
-        let currentLevel = 'easy';
-        let currentIndex = 0;
-        let score = 0;
-        let canAnswer = true;
+        var currentLevel = 'easy';
+        var currentIndex = 0;
+        var score = 0;
+        var canAnswer = true;
 
         function startQuiz(level) {
             currentLevel = level;
             currentIndex = 0;
             score = 0;
-            const labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
+            var labels = { easy: "Level 1: Mudah", medium: "Level 2: Sedang", hard: "Level 3: Sulit" };
             document.getElementById('level-label').innerText = labels[level];
             document.getElementById('home-screen').style.display = 'none';
             document.getElementById('result-box').style.display = 'none';
@@ -218,28 +218,30 @@
 
         function loadQuestion() {
             canAnswer = true;
-            const questions = quizData[currentLevel];
-            const currentQ = questions[currentIndex];
+            var questions = quizData[currentLevel];
+            var currentQ = questions[currentIndex];
             document.getElementById('progress-text').innerText = "Soal " + (currentIndex + 1) + "/" + questions.length;
             document.getElementById('question-text').innerText = currentQ.q;
-            const optionsList = document.getElementById('options-list');
+            var optionsList = document.getElementById('options-list');
             optionsList.innerHTML = '';
-            currentQ.options.forEach(function(opt, idx) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'option-btn';
-                btn.innerText = opt;
-                btn.onclick = function() { checkAnswer(idx, btn); };
-                optionsList.appendChild(btn);
-            });
+            for (var i = 0; i < currentQ.options.length; i++) {
+                (function(idx) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'option-btn';
+                    btn.innerText = currentQ.options[idx];
+                    btn.onclick = function() { checkAnswer(idx, btn); };
+                    optionsList.appendChild(btn);
+                })(i);
+            }
         }
 
         function checkAnswer(selectedIndex, btnElement) {
             if (!canAnswer) return;
             canAnswer = false;
-            const questions = quizData[currentLevel];
-            const correctIndex = questions[currentIndex].answer;
-            const allBtns = document.querySelectorAll('.option-btn');
+            var questions = quizData[currentLevel];
+            var correctIndex = questions[currentIndex].answer;
+            var allBtns = document.querySelectorAll('.option-btn');
             if (selectedIndex === correctIndex) {
                 btnElement.classList.add('correct');
                 score += 20;
@@ -271,4 +273,5 @@
     </script>
 </body>
 </html>
+
 
