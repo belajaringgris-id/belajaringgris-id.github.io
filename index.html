@@ -424,7 +424,7 @@
             // Ubah kanvas menjadi file gambar PNG & bagikan
             canvas.toBlob(function(blob) {
                 var file = new File([blob], 'skor-kuisinggris.png', { type: 'image/png' });
-                var teksShare = 'Saya dapat skor ' + score + ' di ' + namaLevel + '! Berani kalahkan skor saya? Main gratis di https://kuisinggris-id.github.io';
+                var teksShare = 'Saya dapat skor ' + score + ' (' + predikat + ') di ' + namaLevel + '! Berani kalahkan skor saya?\n\nMain gratis di:\nhttps://kuisinggris-id.github.io';
 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     navigator.share({
